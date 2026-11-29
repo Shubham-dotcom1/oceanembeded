@@ -3,11 +3,11 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function PlanetBannerSection({ onOpenDashboard }) {
   return (
-    <section className="relative my-20 w-full overflow-hidden min-h-[560px] flex items-center border-y border-slate-800">
+    <section id="about" className="relative my-20 w-full overflow-hidden min-h-[560px] flex items-center border-y border-slate-800">
       {/* High-Resolution Full-Width Background Satellite Image */}
       <img 
         src="/images/banner-ocean-superres.jpg" 
-        alt="Ocean Embedded SuperRes Satellite Imagery" 
+        alt="NAUTILUS SuperRes Ocean Intelligence" 
         className="absolute inset-0 w-full h-full object-cover object-center select-none"
       />
 
@@ -22,7 +22,7 @@ export default function PlanetBannerSection({ onOpenDashboard }) {
           {/* Small Category Tag */}
           <div className="text-xs font-mono font-bold tracking-[0.25em] text-cyan-300 uppercase mb-4 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            OCEAN EMBEDDED SUPERRES
+            ABOUT NAUTILUS • SUPERRES INTELLIGENCE
           </div>
 
           {/* Giant Thin & Clean Headline (Planet.com Style) */}
@@ -36,13 +36,13 @@ export default function PlanetBannerSection({ onOpenDashboard }) {
             Gain clarity for human-in-the-loop analysis with unmatched scale, depth, and frequency.
           </p>
 
-          {/* Action Button */}
+          {/* Action Pill Button */}
           <button 
             onClick={onOpenDashboard}
-            className="btn-nautilus-primary px-7 py-3.5 text-sm font-semibold tracking-wide flex items-center gap-2 cursor-pointer"
+            className="px-7 py-3.5 rounded-xl border border-cyan-400 hover:border-cyan-300 text-white font-mono font-bold text-sm tracking-wider flex items-center gap-2 bg-slate-950/70 hover:bg-cyan-500/20 backdrop-blur-md transition-all shadow-[0_0_20px_rgba(34,211,238,0.2)] hover:scale-105"
           >
             <span>Learn More</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 text-cyan-300" />
           </button>
 
         </div>

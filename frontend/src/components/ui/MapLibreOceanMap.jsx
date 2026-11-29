@@ -1,20 +1,34 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, forwardRef, useImperativeHandle } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Layers, Compass, Thermometer, ShieldCheck, Search, Radio } from 'lucide-react';
 
-export default function MapLibreOceanMap({ 
+const MapLibreOceanMap = forwardRef(function MapLibreOceanMap({ 
   selectedDepth = 0, 
   setSelectedDepth,
   onOpenArgoModal,
   onMapClick,
   selectedLocation
-}) {
+}, ref) {
   const mapContainer = useRef(null);
   const mapInstance = useRef(null);
   const selectedMarker = useRef(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [locationName, setLocationName] = useState('');
+
+  useImperativeHandle(ref, () => ({
+    zoomIn: () => {
+      if (mapInstance.current) {
+        mapInstance.current.zoomIn({ duration: 300 });
+      }
+    },
+    zoomOut: () => {
+      if (mapInstance.current) {
+        mapInstance.current.zoomOut({ duration: 300 });
+      }
+    },
+    getMap: () => mapInstance.current
+  }));
 
   // Depth color overlay mapping
   const depthStyles = {
@@ -30,26 +44,31 @@ export default function MapLibreOceanMap({
     if (!mapContainer.current) return;
 
     if (!mapInstance.current) {
+      const maptilerKey = import.meta.env.VITE_MAPTILER_API_KEY;
+      const mapStyle = maptilerKey 
+        ? `https://api.maptiler.com/maps/satellite/style.json?key=${maptilerKey}`
+        : {
+            version: 8,
+            sources: {
+              'satellite': {
+                type: 'raster',
+                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                tileSize: 256,
+                attribution: 'ESRI World Imagery'
+              }
+            },
+            layers: [{
+              id: 'satellite-layer',
+              type: 'raster',
+              source: 'satellite',
+              minzoom: 0,
+              maxzoom: 19
+            }]
+          };
+
       const map = new maplibregl.Map({
         container: mapContainer.current,
-        style: {
-          version: 8,
-          sources: {
-            'satellite': {
-              type: 'raster',
-              tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-              tileSize: 256,
-              attribution: 'ESRI World Imagery'
-            }
-          },
-          layers: [{
-            id: 'satellite-layer',
-            type: 'raster',
-            source: 'satellite',
-            minzoom: 0,
-            maxzoom: 19
-          }]
-        },
+        style: mapStyle,
         center: [80.0, 15.0], // Centered on India / North Indian Ocean
         zoom: 4,
         pitch: 0,
@@ -233,4 +252,6 @@ export default function MapLibreOceanMap({
       </div>
     </div>
   );
-}
+});
+
+export default MapLibreOceanMap;
